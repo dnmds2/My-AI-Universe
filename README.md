@@ -4,18 +4,30 @@
 
 [下载壁纸](https://github.com/dnmds2/My-AI-Universe/releases/latest)　·　[English](README.en.md)　·　[自定义画面](docs/artwork.md)　·　[应用启动器](launcher/README.md)
 
+## 选择画面
+
+**[星夜绘卷 · Windows x64 插画整合包](https://github.com/dnmds2/My-AI-Universe/releases/download/v1.1.0/My-AI-Universe-1.1.0-Illustrated-Windows-x64.zip)**　·　[只下载插画壁纸](https://github.com/dnmds2/My-AI-Universe/releases/download/v1.1.0/My-AI-Universe-1.1.0-Illustrated.zip)　·　[校验值](https://github.com/dnmds2/My-AI-Universe/releases/download/v1.1.0/SHA256SUMS-Illustrated.txt)
+
+想看角色插画和合照，选「星夜绘卷」。三个世界共 34 张场景，其中 18 张为公开版重绘。星空世界加入实时环境动效，月海书斋包含 8 段循环视频。部分画面与个人演示有差异。
+
+插画版为非官方、非商业 AI 同人作品。部分角色参考 [ZipZipPipe](https://www.pixiv.net/artworks/148186519)，鲸鱼娘原型来自[上善无形](https://b23.tv/Kn7yvnF)，相关改编按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 共享。角色插画、视频与预览不适用代码的 MIT 许可。请保留[署名、来源和素材条款](docs/illustrated.md)。
+
+**[星座版 · Windows x64 整合包](https://github.com/dnmds2/My-AI-Universe/releases/download/v1.1.0/My-AI-Universe-1.1.0-Windows-x64.zip)**　·　[只下载星座壁纸](https://github.com/dnmds2/My-AI-Universe/releases/download/v1.1.0/My-AI-Universe-1.1.0-Lively.zip)
+
+喜欢简洁星图可选星座版，源码和下方截图展示这一版。
+
 ![星座版主页，左侧星空世界，右侧月海书斋，右上角赛博未来城](wallpaper/thumbnail.jpg)
 
 ## 先试试
 
-1. 安装 [Lively Wallpaper](https://github.com/lively-community/lively)。普通 Windows x64 电脑从 [Releases](https://github.com/dnmds2/My-AI-Universe/releases) 下载 **My-AI-Universe-1.1.0-Windows-x64.zip** 并解压。整合包自带 Node.js。
-2. 把里面的 **My-AI-Universe-1.1.0-Lively.zip** 保持压缩，拖进 Lively，选中「我的 AI 大人们 · My AI Universe 1.1」。
+1. 安装 [Lively Wallpaper](https://github.com/lively-community/lively)。普通 Windows x64 电脑任选上方一个整合包，只解压外层。整合包自带 Node.js。
+2. 将里面文件名以 **Illustrated.zip** 或 **Lively.zip** 结尾的压缩包拖进 Lively，选中刚导入的壁纸。
 3. 双击解压目录中的 `launcher/start.cmd`。首次配对等窗口显示 Ready，在 Lively 切换到其他壁纸再切回来。启动器可最小化。以后每次登录重新运行 `start.cmd`。
 4. 点击星球进入角色页面，点击应用图标。识别到应用会直接启动，未检测到会在默认浏览器打开对应官网。下载、安装由你决定。
 
 只想预览时，下载源码并解压，用 Chrome 或 Edge 打开 [wallpaper/index.html](wallpaper/index.html)。GitHub 自动生成的 Source code 压缩包用于开发。
 
-**版本说明**　这里提供可离线玩的星座版。角色用原创星座和图标呈现。作者演示视频里的插画、合照和循环视频单独管理，下载星座版会看到本页截图里的画面。已有自己的图包，可按[素材规格](docs/artwork.md)打包插画版。
+从星座版换到插画版时，先停止旧启动器并运行其 `uninstall.cmd`。若同时保留两版，请把 Lively 库里导入的目标壁纸文件夹拖到新 `launcher/start.cmd` 上。已有自己的图包，也可按[素材规格](docs/artwork.md)打包。
 
 ## 三条路线
 
@@ -30,7 +42,7 @@
 
 启动器读取 Windows 开始菜单，支持 [16 项应用和官方入口](launcher/README.md)。例如 DeepSeek 打开 DeepSeek Harness，Grok 有 Cursor、Grok Bot 和 Grok 三个按钮。Kimi 与 Kimi Code 独立识别，共用官方下载页。安装新应用后等几秒再点即可。便携程序或同名多版本可在本机 `apps.json` 指定。
 
-只看星座可单独下载 **Lively.zip**。未连接启动器时，点击图标会显示配对说明和官网链接，壁纸本身无法检测安装状态。已有 Node.js 22+ 或使用 Windows ARM64 时，可用 **Lively.zip** 与 **Launcher.zip**。请保留后者解压出的两个文件夹。无需账号或 API Key，项目不会读取对话或自动安装软件。
+只看画面可单独下载 **Illustrated.zip** 或 **Lively.zip**。未连接启动器时，点击图标会显示配对说明和官网链接，壁纸本身无法检测安装状态。已有 Node.js 22+ 或使用 Windows ARM64 时，可用任一单独壁纸包与 **Launcher.zip**。请保留后者解压出的两个文件夹。无需账号或 API Key，项目不会读取对话或自动安装软件。
 
 ## 遇到问题
 
