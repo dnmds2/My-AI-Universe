@@ -8,7 +8,7 @@ import {
   existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync,
 } from 'node:fs';
 import { randomBytes } from 'node:crypto';
-import { canonical, ids, resolveApps, validatePath } from './apps.mjs';
+import { applicationRouter, canonical, ids, pages, resolveApps, validatePath } from './apps.mjs';
 import { originsFor, bridge, endpoint } from './server.mjs';
 import { pairing, findInstalled } from './pairing.mjs';
 
@@ -80,7 +80,7 @@ test('installed and configured targets only, including both aliases', () => {
   assert.equal(resolveApps(samples, {}).has('grok-desktop'), false);
   assert.equal(canonical('glm'), 'zcode');
   assert.equal(canonical('study'), 'opencode');
-  assert.equal(ids.size, 19);
+  assert.equal(ids.size, 18);
   assert.throws(() => resolveApps(samples, { unknown: null }));
   assert.throws(() => resolveApps(samples, { gpt: { appId: 'unregistered' } }));
   assert.throws(() => resolveApps(samples, { grok: { appId: 'App.Cursor', args: [] } }));
@@ -92,14 +92,57 @@ test('installed and configured targets only, including both aliases', () => {
   }
 });
 
+test('16 official destinations, both aliases, install and uninstall during a session', async () => {
+  let now = 0;
+  const apps = [{ Name: 'Other', AppID: 'Unrelated' }];
+  const { route } = applicationRouter(async () => ({ apps }), {}, () => now);
+  assert.equal(Object.keys(pages).length, 16);
+  for (const key of ids) {
+    const { target, status } = await route(key);
+    assert.equal(status, 202);
+    assert.equal(target.page, pages[canonical(key)]);
+    assert.match(target.page, /^https:\/\/[a-z0-9.-]+\/[a-zA-Z0-9/-]*$/);
+  }
+  assert.equal((await route('constructor')).status, 404);
+  assert.equal((await route('https://example.com')).status, 404);
+  apps.push({ Name: 'Kimi Code', AppID: 'Editor' }, { Name: 'Grok', AppID: 'Grok' });
+  now += 2000;
+  assert.deepEqual(await route('kimi-code'), { status: 200, target: { appId: 'Editor' } });
+  assert.equal((await route('kimi')).status, 202);
+  assert.equal((await route('grok-desktop')).status, 200);
+  assert.equal((await route('grok')).target.page, 'https://cursor.com/download');
+  apps.pop();
+  now += 31000;
+  assert.equal((await route('grok-desktop')).status, 202);
+});
+
+test('disabled, ambiguous, broken and unavailable inventory never trigger a browser', async () => {
+  const apps = [{ Name: 'Claude', AppID: 'A' }, { Name: 'Claude', AppID: 'B' },
+    { Name: 'Kimi', AppID: 'app.bat/invalid' }, { Name: 'Cursor', AppID: 'Editor' }];
+  const { route } = applicationRouter(async () => ({ apps }), {
+    gpt: null, 'qoder-cn': { appId: 'Removed' }, vscode: { url: 'https://example.com/' },
+  });
+  for (const [key, status] of Object.entries({ gpt: 423, claude: 409, kimi: 409, 'qoder-cn': 422, vscode: 422 })) {
+    assert.deepEqual(await route(key), { status });
+  }
+  assert.equal((await route('grok')).status, 200);
+  await assert.rejects(applicationRouter(async () => ({ apps: [] }), {}).route('claude'));
+  await assert.rejects(applicationRouter(async () => { throw Error('No inventory'); }, {}).route('claude'));
+});
+
 test('loopback API accepts authorized empty POSTs and never runs a real app', async () => {
   const token = randomBytes(32).toString('hex');
   const origins = originsFor(tmp);
   const target = Object.freeze({ appId: 'Test.Application' });
   let count = 0;
   const listener = bridge({
-    token, origins, targets: new Map([['zcode', target]]),
-    launch: async received => { assert.equal(received, target); count++; },
+    token, origins, route: async key => canonical(key) === 'zcode'
+      ? { status: 200, target } : { status: 202, target: { page: pages[key] } },
+    launch: async received => {
+      if (!count) assert.equal(received, target);
+      else assert.deepEqual(received, { page: 'https://claude.com/download' });
+      count++;
+    },
   });
   listener.listen(0, '127.0.0.1');
   await once(listener, 'listening');
@@ -114,7 +157,6 @@ test('loopback API accepts authorized empty POSTs and never runs a real app', as
     assert.equal(allowed.headers.get('access-control-allow-origin'), preflight.Origin);
     assert.equal((await post('/launch/glm', { ...preflight, Origin: 'https://example.com' }, { method: 'OPTIONS' })).status, 403);
     assert.equal((await fetch(url + '/health')).status, 204);
-    assert.equal((await post('/launch/claude')).status, 409);
     assert.equal((await post('/launch/unknown')).status, 404);
     assert.equal((await post('/launch/glm?unexpected')).status, 404);
     assert.equal((await post('/launch/glm', headers, { method: 'GET' })).status, 405);
@@ -129,5 +171,8 @@ test('loopback API accepts authorized empty POSTs and never runs a real app', as
     assert.equal(await response.text(), '');
     assert.equal((await post('/launch/glm')).status, 429);
     assert.equal(count, 1);
+    await new Promise(resolve => setTimeout(resolve, 640));
+    assert.equal((await post('/launch/claude')).status, 202);
+    assert.equal(count, 2);
   } finally { listener.close(); }
 });

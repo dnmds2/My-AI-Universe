@@ -8,9 +8,10 @@
 
 ## 先试试
 
-1. 安装并打开 [Lively Wallpaper](https://github.com/lively-community/lively)。
-2. 从 [Releases](https://github.com/dnmds2/My-AI-Universe/releases) 下载 **My-AI-Universe-1.0.0-Lively.zip**。按 [Lively 导入说明](https://github.com/lively-community/lively/wiki/Lively-Wallpaper-File)，将 ZIP 直接拖进 Lively 窗口。保留压缩格式。
-3. 在库中选择「我的 AI 大人们」。点星球、选卡片、点亮画面中央的图案。想回到起点，点「世界入口」。
+1. 安装 [Lively Wallpaper](https://github.com/lively-community/lively)。普通 Windows x64 电脑从 [Releases](https://github.com/dnmds2/My-AI-Universe/releases) 下载 **My-AI-Universe-1.1.0-Windows-x64.zip** 并解压。整合包自带 Node.js。
+2. 把里面的 **My-AI-Universe-1.1.0-Lively.zip** 保持压缩，拖进 Lively，选中「我的 AI 大人们 · My AI Universe 1.1」。
+3. 双击解压目录中的 `launcher/start.cmd`。首次配对等窗口显示 Ready，在 Lively 切换到其他壁纸再切回来。启动器可最小化。以后每次登录重新运行 `start.cmd`。
+4. 点击星球进入角色页面，点击应用图标。识别到应用会直接启动，未检测到会在默认浏览器打开对应官网。下载、安装由你决定。
 
 只想预览时，下载源码并解压，用 Chrome 或 Edge 打开 [wallpaper/index.html](wallpaper/index.html)。GitHub 自动生成的 Source code 压缩包用于开发。
 
@@ -27,9 +28,9 @@
 
 ## 让按钮打开软件
 
-普通浏览不需要账号、API Key、Node.js 或单独的后台服务。应用按钮初始关闭，点击只会显示配对提示。
+启动器读取 Windows 开始菜单，支持 [16 项应用和官方入口](launcher/README.md)。例如 DeepSeek 打开 DeepSeek Harness，Grok 有 Cursor、Grok Bot 和 Grok 三个按钮。Kimi 与 Kimi Code 独立识别，共用官方下载页。安装新应用后等几秒再点即可。便携程序或同名多版本可在本机 `apps.json` 指定。
 
-要使用快捷启动，请另外下载 **My-AI-Universe-1.0.0-Launcher.zip**，按[配对指南](launcher/README.md)操作。需要 Windows 和 Node.js 22+。启动器只接受预设的应用 ID，支持通过本机配置自定义映射。应用需要自行安装。壁纸不会代你调用 AI 模型或读取对话。
+只看星座可单独下载 **Lively.zip**。未连接启动器时，点击图标会显示配对说明和官网链接，壁纸本身无法检测安装状态。已有 Node.js 22+ 或使用 Windows ARM64 时，可用 **Lively.zip** 与 **Launcher.zip**。请保留后者解压出的两个文件夹。无需账号或 API Key，项目不会读取对话或自动安装软件。
 
 ## 遇到问题
 

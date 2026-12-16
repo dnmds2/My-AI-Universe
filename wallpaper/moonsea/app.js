@@ -1,4 +1,4 @@
-/* ============ 月海书斋 · 大肥鱼版 ============ */
+/* ============ 月海书斋 ============ */
 
 const PERSONAS = {
   claude: {
@@ -8,9 +8,8 @@ const PERSONAS = {
   },
   deepseek: {
     index: '02', name: 'DeepSeek', cn: '深海的守夜人',
-    line: '大肥鱼就守在这盏纸灯下。你半夜写的每个字，他都替你记着。',
+    line: '纸灯下，鲸影缓缓掠过。你写到深夜，海里的星光也还亮着。',
     app: { id: 'deepseek', name: 'DeepSeek Harness' },
-    alt: { id: 'dafeiyu', name: '大肥鱼' },
   },
   gemini: {
     index: '03', name: 'Gemini', cn: '蓝紫星盘的占星师',
@@ -144,8 +143,10 @@ async function launch(app, button) {
   wallpaperEncounters.pulse(button);
   button.disabled = true;
   try {
-    await universe.launch(app.id);
-    if (button.dataset.app === app.id && !DETAIL.inert) showToast(app.name + ' 正在打开……');
+    const result = await universe.launch(app.id, app.name);
+    if (result !== 'guide' && button.dataset.app === app.id && !DETAIL.inert) {
+      showToast(result === 'download' ? universe.downloadMessage(app.name) : app.name + ' 正在打开……');
+    }
   } catch (error) {
     if (button.dataset.app === app.id && !DETAIL.inert) showToast(universe.problem(error, app.name));
   } finally {
@@ -161,7 +162,6 @@ launch3.addEventListener('click', () => launch(PERSONAS[current]?.extra, launch3
 const ICONS = {
   claude: '<circle cx="12" cy="12" r="3.6"/><path d="M12 2.4v4.4M12 17.2v4.4M2.4 12h4.4M17.2 12h4.4M5.4 5.4l3.1 3.1M15.5 15.5l3.1 3.1M18.6 5.4l-3.1 3.1M8.5 15.5l-3.1 3.1"/>',
   deepseek: '<path d="M2.6 14.2c3.3.2 5.4-3.8 9-3.8 2.6 0 4.2 1.7 6 1.7 1 0 1.9-.3 2.8-.9-.4 2.7-2.1 4.7-4.8 5.5-2.5.8-5.3.2-7.6-.9-1.7-.8-3.2-1.6-5.4-1.6Z"/><circle cx="16" cy="12.6" r=".75"/>',
-  dafeiyu: '<path d="M2.8 12c2.9-3.8 7.6-3.8 10.5 0-2.9 3.8-7.6 3.8-10.5 0Z"/><path d="M13.3 12l3.4-2.6v5.2Z"/><circle cx="6.4" cy="11.2" r=".6"/>',
   gemini: '<path d="M9.2 2.8l1.2 4 4 1.2-4 1.2-1.2 4-1.2-4-4-1.2 4-1.2Z"/><path d="M16.4 12.6l.9 2.8 2.8.9-2.8.9-.9 2.8-.9-2.8-2.8-.9 2.8-.9Z"/>',
   antigravity: '<path d="M12 3 5 14l7-3 7 3Z M6 18q6 5 12 0 M9 15q3 2 6 0"/>',
   zcode: '<rect x="3.4" y="3.4" width="17.2" height="17.2" rx="2.6"/><path d="M8.4 8.6h7.2l-7.2 6.8h7.2"/>',

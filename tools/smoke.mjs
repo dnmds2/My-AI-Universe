@@ -161,11 +161,17 @@ try {
             await click('.picture-toggle', undefined, ctx);
             await waitFor('!document.querySelector(".picture-toggle").hasAttribute("aria-busy") && document.querySelector(".picture-index").textContent !== ' + JSON.stringify(index), ctx);
           }
-          if (name === 'gemini') {
+          if (name === 'deepseek') {
+            assert.deepEqual(await evaluate(`[...document.querySelectorAll('.detail button[data-app]:not([hidden])')].map(b => b.dataset.app)`, ctx), ['deepseek']);
+          }
+          if (name === 'gemini' || name === 'deepseek') {
             // Only click in an unpaired build. Verify that no app or network access is required.
             assert.equal((await readFile(resolve(root, 'starry/launcher-config.js'), 'utf8')).trim(), 'window.wallpaperLauncher = null;');
             await click({star:'.launch',sea:'#launch',cyber:'.launchers button'}[world], undefined, ctx);
-            await waitFor('document.body.textContent.includes("setup.cmd")', ctx);
+            const url = name === 'gemini' ? 'https://gemini.google/desktop/' : 'https://www.deepseek.com/harness/';
+            await waitFor('document.querySelector(".app-guide[open] a")?.href === ' + JSON.stringify(url), ctx);
+            await click('.app-guide button', undefined, ctx);
+            await waitFor('!document.querySelector(".app-guide")', ctx);
           }
         }
         assert.equal(await evaluate('document.querySelectorAll("button.world-link").length', ctx), 1);
@@ -173,7 +179,7 @@ try {
         await waitFor('!document.querySelector(".portal-flight:not(.is-warming)") && !document.querySelector(".hub-scene").inert');
       }
     }
-    console.log('29 return paths, 8 scene switches and 3 disabled launchers checked');
+    console.log('29 return paths, 8 scene switches and 6 official page prompts checked');
   }
   assert.deepEqual(failures, []);
 } finally {

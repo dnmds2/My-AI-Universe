@@ -102,5 +102,5 @@ export function pairing(data) {
     unlinkSync(state);
     if (existsSync(appFile) && utf8(appFile).trim() === '{}') unlinkSync(appFile);
   }
-  return { setup, info, uninstall, appFile, overrides: () => json(appFile) };
+  return { setup, info, present, uninstall, appFile, overrides: () => json(appFile) };
 }

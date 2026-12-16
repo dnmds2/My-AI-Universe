@@ -10,7 +10,9 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZIP_STORED, BadZipFile, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-PREFIX = "My-AI-Universe-1.0.0-"
+PREFIX = "My-AI-Universe-1.1.0-"
+NODE_ARCHIVE = "node-v24.24.0-win-x64"
+NODE_SHA256 = "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc"
 ROLES = "claude deepseek gemini glm gpt grok kimi qwen".split()
 COVERS = {
     "selector/city-skyline.webp", "selector/cyber-home-cover.webp",
@@ -24,7 +26,7 @@ ART = (
     | {f"cyber/{variant}thumbs/{role}.webp" for variant in ("", "alt/") for role in ROLES}
 )
 WALLPAPER = COVERS | set("""
-    ASSETS.md PROJECT_ID LivelyInfo.json index.html universe.js constellations.js edition.js
+    ASSETS.md PROJECT_ID LivelyInfo.json index.html official.js universe.js constellations.js edition.js
     cyber/city.css cyber/city.js cyber/index.html
     moonsea/app.js moonsea/index.html moonsea/style.css
     selector/courier-shuttle.webp selector/daylight.css selector/daylight.js
@@ -39,7 +41,7 @@ WALLPAPER = COVERS | set("""
 LAUNCHER = {f"launcher/{name}" for name in """
     README.md apps.mjs cli.mjs launcher.test.mjs pairing.mjs server.mjs
     setup.cmd start.cmd uninstall.cmd
-""".split()}
+""".split()} | {"wallpaper/official.js"}
 DEFAULTS = {
     "starry/launcher-config.js": "window.wallpaperLauncher = null;",
     "edition.js": "window.MYU_ART = false;",
@@ -119,10 +121,30 @@ def build(folder: Path, edition: str, art: Path | None = None) -> Path:
     return target
 
 
+def windows_bundle(folder: Path, runtime: Path, lively: Path, launcher: Path) -> Path:
+    """Offline x64 quick start. Preserve upstream Node binaries and notices verbatim."""
+    if hashlib.sha256(runtime.read_bytes()).hexdigest() != NODE_SHA256:
+        raise ValueError(f"Expected the official {NODE_ARCHIVE}.zip")
+    dest = folder / f"{PREFIX}Windows-x64.zip"
+    with ZipFile(runtime) as node, ZipFile(launcher) as tools, ZipFile(dest, "w") as out:
+        for entry in tools.infolist():
+            out.writestr(entry, tools.read(entry))
+        for file in ("node.exe", "LICENSE"):
+            out.writestr(ZipInfo("launcher/runtime/" + file),
+                         node.read(NODE_ARCHIVE + "/" + file), compress_type=ZIP_DEFLATED)
+        out.writestr(ZipInfo(lively.name), lively.read_bytes())
+        out.writestr(ZipInfo("START-HERE.txt"), read(ROOT, "tools/START-HERE.txt"))
+    with ZipFile(dest) as archive:
+        if archive.testzip() is not None:
+            raise BadZipFile("Windows bundle failed CRC verification.")
+    return dest
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "dist", help="Output directory (default: dist)")
     parser.add_argument("--art-dir", type=Path, help="Also build Illustrated using the media layout in docs/artwork.md")
+    parser.add_argument("--node-zip", type=Path, help=f"Build Windows bundle using official {NODE_ARCHIVE}.zip")
     args = parser.parse_args()
     out = args.out.resolve()
     try:
@@ -131,6 +153,8 @@ def main() -> None:
         with TemporaryDirectory(dir=out) as staging:
             folder = Path(staging)
             public = [build(folder, edition) for edition in ("Lively", "Launcher")]
+            if args.node_zip:
+                public.append(windows_bundle(folder, args.node_zip, *public))
             sums = folder / "SHA256SUMS.txt"
             sums.write_text("".join(
                 f"{hashlib.sha256(file.read_bytes()).hexdigest()}  {file.name}\n" for file in public

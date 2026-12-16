@@ -1,5 +1,13 @@
 # 更新记录 · Changelog
 
+## 1.1.0 · 应用快捷启动
+
+- Windows x64 整合包内置 Node.js，首次运行 start.cmd 自动配对。
+- 三个世界共用 16 项应用映射。检测不到应用时打开官网，安装后会重新识别。禁用、冲突或检测失败时不跳转。
+- 移除个人专用入口。未连接时提供配对说明和官网链接。
+
+Windows x64 bundle with automatic pairing, 16 app shortcuts and official download pages for missing programs.
+
 ## 1.0.0 · 三重世界
 
 - 星空世界、月海书斋和赛博未来城，含 34 张详情画面、日夜光效、星球缩放转场和局部点击反馈。

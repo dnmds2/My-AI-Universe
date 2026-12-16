@@ -14,15 +14,15 @@ python tools/package.py
 
 | 文件 | 用法 |
 | --- | --- |
-| `My-AI-Universe-1.0.0-Lively.zip` | 直接导入 Lively。入口文件 `index.html` 和 `LivelyInfo.json` 在压缩包根目录。 |
-| `My-AI-Universe-1.0.0-Launcher.zip` | 需要从壁纸启动应用时再解压。按 [launcher/README.md](../launcher/README.md) 配对。 |
-| `SHA256SUMS.txt` | 仅列出上述两个公版文件。可用 PowerShell 的 `Get-FileHash -Algorithm SHA256 .\dist\*.zip` 比对。 |
+| `My-AI-Universe-1.1.0-Lively.zip` | 直接导入 Lively。入口文件 `index.html` 和 `LivelyInfo.json` 在压缩包根目录。 |
+| `My-AI-Universe-1.1.0-Launcher.zip` | 需要从壁纸启动应用时再解压。按 [launcher/README.md](../launcher/README.md) 配对。 |
+| `SHA256SUMS.txt` | 列出本次生成的公版文件。可用 PowerShell 的 `Get-FileHash -Algorithm SHA256 .\dist\*.zip` 比对。 |
 
 脚本只打包 [package.py](../tools/package.py) 清单内的文件，检查路径、普通文件类型、媒体文件头及默认配置，逐包核对文件名并验证 CRC。若项目已配对，请使用干净的仓库副本构建。保留源码中 `window.wallpaperLauncher = null;` 和 `window.MYU_ART = false;` 两项默认值。
 
 ## 使用自己的 74 个媒体文件
 
-把素材放在仓库以外的独立文件夹。以下命令还会在指定输出目录中生成 `My-AI-Universe-1.0.0-Illustrated.zip`，可以直接导入 Lively。
+把素材放在仓库以外的独立文件夹。以下命令还会在指定输出目录中生成 `My-AI-Universe-1.1.0-Illustrated.zip`，可以直接导入 Lively。
 
 ```powershell
 python tools/package.py --art-dir "D:\My AI Art" --out "D:\My AI Builds\Private"

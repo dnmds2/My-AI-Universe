@@ -26,14 +26,18 @@ Get-FileHash -Algorithm SHA256 .\dist\*.zip
 Node.js 22+、Python 3.10+。无需 npm 或 pip 安装依赖。检查脚本默认查找 Windows 常见位置的 Chrome；自定义位置可先设置 `$env:CHROME`。浏览器在独立的临时配置下运行。
 
 - 启动器单元测试使用临时目录和模拟应用。按键测试验证未配对提示，不会打开用户的软件。
-- 浏览器检查覆盖 3 个首页、24 个单人入口、2 个群星入口、8 次切换、3 个未配对按钮，以及返回主页面的操作。默认使用减少动画模式，`--motion` 保留动画。
+- 浏览器检查覆盖 3 个首页、24 个单人入口、2 个群星入口、8 次切换、6 次官网提示，以及返回主页面的操作。默认使用减少动画模式，`--motion` 保留动画。
 - 使用 `node tools/smoke.mjs --root="D:\Extracted Wallpaper"` 检查从发行包解压的未配对副本。目录里应直接包含 `index.html`。
 - 改动首页后，运行 `node tools/smoke.mjs --covers` 重建星座版封面和缩略图。这个命令会覆盖四张预览 WebP 和一张 JPEG。先检查改动，再重新打包。动态星点与系统字体会影响截图。
+
+## Windows x64 整合包
+
+从 [Node.js 官方目录](https://nodejs.org/dist/v24.24.0/) 下载 `node-v24.24.0-win-x64.zip`，运行 `python tools/package.py --node-zip 路径/node-v24.24.0-win-x64.zip`。脚本校验固定 SHA-256，只提取原版 node.exe 和 LICENSE，整合包只嵌入星座版。更新运行时时请核对官方校验值和 Windows 签名。
 
 ## 发布前检查
 
 1. 用干净的源码构建。核对 [素材说明](../wallpaper/ASSETS.md)，把个人媒体留在仓库外。
-2. 检查配对开关仍为 null，两个 ZIP 的 SHA-256 与清单一致。每个 ZIP 只发布明确列出的文件。
+2. 检查配对开关仍为 null，各公版 ZIP 的 SHA-256 与清单一致。每个 ZIP 只发布明确列出的文件。
 3. 用目标版本的 Lively 在单独环境导入，检查多屏、鼠标输入、暂停恢复、重新登录和应用配对。Chrome 中的测试不能覆盖这些宿主行为。
 4. 遇到问题请给出版本、屏幕比例、缩放、进入路径和预期结果。截图先遮挡个人信息，凭据不要进工单。
 

@@ -19,7 +19,6 @@ const appNames = {
 };
 const secondaryApps = {
   gemini: { id: 'antigravity', name: 'Antigravity', icon: 'antigravity.svg' },
-  deepseek: { id: 'dafeiyu', name: '大肥鱼' },
   glm: { id: 'chatglm', name: '智谱清言', icon: 'chatglm.svg' },
   grok: { id: 'grok-bot', name: 'Grok Bot' },
   kimi: { id: 'kimi-code', name: 'Kimi Code' },
@@ -57,14 +56,17 @@ async function launchApp(event) {
   if (!app) return;
   wallpaperEncounters.pulse(button);
   button.disabled = true;
-  try {
-    await universe.launch(app.id);
-  } catch (error) {
+  function notify(message) {
     if (visibleScene !== name || detail.inert) return;
-    launchStatus.textContent = universe.problem(error, app.name);
+    launchStatus.textContent = message;
     launchStatus.hidden = false;
     clearTimeout(statusTimer);
     statusTimer = setTimeout(() => { launchStatus.hidden = true; }, 3500);
+  }
+  try {
+    if (await universe.launch(app.id, app.name) === 'download') notify(universe.downloadMessage(app.name));
+  } catch (error) {
+    notify(universe.problem(error, app.name));
   } finally {
     button.disabled = false;
   }

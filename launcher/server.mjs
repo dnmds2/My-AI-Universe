@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { createServer } from 'node:http';
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { canonical, ids } from './apps.mjs';
+import { ids } from './apps.mjs';
 
 export const port = 47839;
 export const endpoint = 'http://127.0.0.1:' + port;
@@ -13,7 +13,7 @@ export function originsFor(directory) {
   return new Set(['null', 'https://' + digest + '.localhost']);
 }
 
-export function bridge({ token, origins, targets, launch, current = () => true }) {
+export function bridge({ token, origins, route, launch, current = () => true }) {
   if (!/^[a-f0-9]{64}$/.test(token)) throw Error('The pairing key is invalid.');
   const expected = Buffer.from(token, 'ascii');
   let busy = false;
@@ -42,8 +42,6 @@ export function bridge({ token, origins, targets, launch, current = () => true }
     const key = req.headers['x-wallpaper-key'];
     if (!key || !/^[a-f0-9]{64}$/.test(key) || !timingSafeEqual(expected, Buffer.from(key, 'ascii'))) return reply(401);
     if (req.headers['transfer-encoding'] || Number(req.headers['content-length'] ?? 0) !== 0) return reply(400);
-    const target = targets.get(canonical(matches[1]));
-    if (!target) return reply(409);
     const now = Date.now();
     while (recent.length && now - recent[0] > 15000) recent.shift();
     if (busy || now < next || recent.length >= 10) return reply(429);
@@ -52,8 +50,11 @@ export function bridge({ token, origins, targets, launch, current = () => true }
     recent.push(now);
     try {
       if (!current()) return reply(401);
+      const { status, target } = await route(matches[1]);
+      if (!target) return reply(status);
+      if (res.destroyed || !current()) return reply(401);
       await launch(target);
-      return reply(200);
+      return reply(status);
     } catch {
       return reply(502);
     } finally { busy = false; }

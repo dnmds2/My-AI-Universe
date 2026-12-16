@@ -8,9 +8,10 @@ A Windows wallpaper with three explorable worlds, eight companions and 34 scenes
 
 ## Getting started
 
-1. Open [Lively Wallpaper](https://github.com/lively-community/lively) on Windows.
-2. Download **My-AI-Universe-1.0.0-Lively.zip** from [Releases](https://github.com/dnmds2/My-AI-Universe/releases). Drag the intact [wallpaper archive](https://github.com/lively-community/lively/wiki/Lively-Wallpaper-File) into Lively and select it in your library.
-3. Click either large planet or the small city in the upper right. The interface is in Chinese. For a browser preview, extract the repository source and open `wallpaper/index.html` in Chrome or Edge.
+1. Open [Lively Wallpaper](https://github.com/lively-community/lively) on Windows. On x64, download **My-AI-Universe-1.1.0-Windows-x64.zip** from [Releases](https://github.com/dnmds2/My-AI-Universe/releases) and extract the outer archive. Node.js is included.
+2. Drag the intact inner **Lively.zip** into Lively and select it.
+3. Run `launcher/start.cmd`. When Ready appears, switch wallpapers and back once after pairing. Keep the launcher open or minimized. Run it again each session.
+4. Choose a planet and a character. Click an app to launch a unique Start menu match or open the official page if missing. After installing, wait a few seconds and retry.
 
 The downloadable edition uses the procedural constellations shown here. The character paintings, group illustrations and video loops in the author's personal edition are managed separately. You can [build a version with your own art](docs/artwork.md).
 
@@ -21,7 +22,7 @@ The downloadable edition uses the procedural constellations shown here. The char
 
 ## Local shortcuts
 
-The wallpaper works offline without a login, an AI service or a native helper. The optional **My-AI-Universe-1.0.0-Launcher.zip** enables shortcuts to programs installed on your own PC. Follow the [pairing guide](launcher/README.md#english) with Windows and Node.js 22+. If clicks do nothing, check Lively's mouse input settings. If animations are paused, check Lively's playback policy and the OS motion setting.
+For offline browsing, import **My-AI-Universe-1.1.0-Lively.zip** alone. Without a connected launcher, app buttons offer pairing instructions and official links. For a smaller download or ARM64, add **My-AI-Universe-1.1.0-Launcher.zip** and install Node.js 22+. Keep both extracted folders together. See the [pairing guide](launcher/README.md#english) for overrides and troubleshooting.
 
 To remove the project, stop and unpair the launcher if used, switch wallpapers and remove the entry from Lively's library.
 

@@ -4,7 +4,7 @@ import { windowsApps } from './apps.mjs';
 import { pairing, findInstalled } from './pairing.mjs';
 import { bridge, port, originsFor, endpoint } from './server.mjs';
 
-function main() {
+async function main() {
   if (process.platform !== 'win32' || Number(process.versions.node.split('.')[0]) < 22) {
     throw Error('Install Node.js 22+ on Windows.');
   }
@@ -24,13 +24,20 @@ function main() {
     console.log('Launcher disconnected. Reload the wallpaper. Custom app overrides are retained.');
     return;
   }
-  if (!['start', 'check'].includes(action)) throw Error('Use setup, check, start or uninstall.');
+  if (!['start', 'check', 'connect'].includes(action)) throw Error('Use connect, setup, check, start or uninstall.');
+  if (action === 'connect' && !pair.present()) {
+    const target = folder || findInstalled(join(local, 'Lively Wallpaper', 'Library', 'wallpapers'));
+    console.log('Paired', pair.setup(target));
+    console.log('Reload the wallpaper in Lively once. Keep this window open.');
+  }
   const { token, dir, current } = pair.info();
-  const { targets, launch } = windowsApps(pair.overrides());
+  const { targets, issues, route, launch } = await windowsApps(pair.overrides());
   console.log('Configured IDs', [...targets.keys()].join(', ') || '(none)');
+  for (const [id, status] of issues) console.warn(id, status, 'See launcher/README.md');
+  console.log('Missing apps open their official download pages when available.');
   console.log('Optional overrides', pair.appFile);
   if (action === 'check') return;
-  const server = bridge({ token, origins: originsFor(dir), current, targets, launch });
+  const server = bridge({ token, origins: originsFor(dir), current, route, launch });
   server.on('error', e => {
     console.error(e.code === 'EADDRINUSE' ? 'Port in use. Stop any previous launcher first.' : 'Cannot bind the local port.');
     process.exitCode = 1;
@@ -48,5 +55,5 @@ function main() {
   });
 }
 
-try { main(); }
+try { await main(); }
 catch (e) { console.error(e.message); process.exitCode = 1; }

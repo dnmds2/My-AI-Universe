@@ -6,7 +6,7 @@
     { id: 'claude', name: 'Claude', place: '光谱档案馆', tint: '#ffc17e', apps: ['claude'],
       spot: [36.9, 54.2, 23, 22], item: '全息书', effect: 'page',
       lights: [[38, 37, 15], [70, 77, 9], [5.7, 76, 12]] },
-    { id: 'deepseek', name: 'DeepSeek', place: '深海研究站', tint: '#6dd6ff', apps: ['deepseek', 'dafeiyu'],
+    { id: 'deepseek', name: 'DeepSeek', place: '深海研究站', tint: '#6dd6ff', apps: ['deepseek'],
       spot: [42, 43.4, 15.5, 16.5], item: '鲸鱼', effect: 'bubble', crop: 43,
       lights: [[79, 11, 21], [22, 35.5, 13], [96, 61, 11]] },
     { id: 'gemini', name: 'Gemini', place: '棱镜天文台', tint: '#c5adff', apps: ['gemini', 'antigravity'],
@@ -61,7 +61,6 @@
     'grok-bot': ['Grok Bot', '<rect x="3" y="6" width="18" height="14" rx="4"/><path d="M12 6V3M8 11v2m8-2v2m-6 3h4"/>', '#d6a5ff'],
     'kimi-code': ['Kimi Code', '<path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/>', '#8ce7ff'],
     'qoder-cn': ['Qoder CN', '<path d="M17 18a8 8 0 1 1 1-1m-6-5 9 9m-9-9h7"/>', '#f6b8ff'],
-    dafeiyu: ['大肥鱼', '<path d="M2 12Q8 3 16 11l5-4v10l-5-4Q8 21 2 12Z"/><circle cx="7" cy="11" r=".65"/>', '#ffbd8e'],
   };
   const icons = '../starry/icons/';
   const find = selector => document.querySelector(selector);
@@ -118,8 +117,9 @@
     key.setAttribute('aria-busy', 'true');
     const minimum = new Promise(resolve => setTimeout(resolve, 730));
     try {
-      await universe.launch(id);
-      if (originScene === current) {
+      const result = await universe.launch(id, apps[id][0]);
+      if (originScene === current && result !== 'guide') {
+        if (result === 'download') popup(universe.downloadMessage(apps[id][0]));
         key.classList.add('sent');
         setTimeout(() => key.classList.remove('sent'), 1200);
       }

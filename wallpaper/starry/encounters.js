@@ -37,13 +37,12 @@ const wallpaperEncounters = (() => {
     bot: 'M10 2v3 M5 5h10q2 0 2 2v7q0 2-2 2H5q-2 0-2-2V7q0-2 2-2 M7 9v2 M13 9v2 M1 9v3 M19 9v3',
     desktop: 'M2 3h16v11H2z M10 14v3 M6 17h8',
     terminal: 'M3 5l5 5-5 5 M10 15h7',
-    fish: 'M2 10Q8 2 14 10Q8 18 2 10z M14 10l4-4v8z M6 9h.1',
     spark: 'M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z',
     pen: 'M3 17l1-5L14 2l4 4L8 16z M12 4l4 4 M3 17l4-4',
   };
   const badgeId = {
     grok: 'cube', 'grok-bot': 'bot', 'grok-desktop': 'desktop',
-    deepseek: 'terminal', dafeiyu: 'fish', 'kimi-code': 'code', 'qoder-cn': 'code',
+    deepseek: 'terminal', 'kimi-code': 'code', 'qoder-cn': 'code',
     glm: 'code', zcode: 'code', study: 'terminal', vscode: 'code', antigravity: 'spark',
     claude: 'pen',
   };

@@ -1,0 +1,16 @@
+我的 AI 大人们  1.1  ·  Windows x64
+
+1. 解压整合包，保留 launcher 和 wallpaper 两个文件夹。打开 Lively Wallpaper。
+2. 把内部的 My-AI-Universe-1.1.0-Lively.zip 直接拖进 Lively，选中这张壁纸。
+3. 双击 launcher 下的 start.cmd，等到出现 Ready。第一次配对后，切换到其他壁纸再切回来。
+4. 让窗口保持开启，可以最小化。下次登录只需再运行 start.cmd。按 Ctrl+C 停止。
+
+点击应用图标会从 Windows 开始菜单启动对应软件。没检测到时，默认浏览器会打开官网，
+请自行选择版本下载安装。安装完成后稍等几秒再点即可。
+如安装了多个版本或库不在默认位置，把已导入的壁纸目录拖到 launcher 下的 start.cmd。
+详见 launcher/README.md。整合包已附官方 Node.js 运行时，无需安装 Node.js。
+
+Extract the outer ZIP. Keep both folders together. Import the inner Lively.zip into Lively,
+select it and run launcher/start.cmd. When Ready appears, reload the wallpaper once.
+Keep the launcher running. Restart it each session. Missing apps open official pages.
+For setup, supported apps and removal see launcher/README.md.
