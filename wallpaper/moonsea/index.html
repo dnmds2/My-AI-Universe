@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="../edition.js"></script>
+  <script src="../constellations.js"></script>
+  <script src="../universe.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月海书斋 · My AI Universe</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../starry/encounters.css">
+<link rel="stylesheet" href="../selector/world-return.css">
+<link rel="stylesheet" href="../selector/theme-cursor.css">
+<script src="../selector/world-return.js" defer></script>
+  <link rel="stylesheet" href="../selector/daylight.css">
+  <script src="../selector/daylight.js" defer></script>
+</head>
+<body data-world="sea">
+
+<div class="world-view">
+<div class="grain" aria-hidden="true"></div>
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<main id="stage">
+
+  <!-- ============ 首页 ============ -->
+  <section class="scene home is-active" id="home" aria-label="月海书斋首页">
+    <div class="moon" aria-hidden="true"><span></span></div>
+    <svg class="whale" viewBox="0 0 620 260" aria-hidden="true">
+      <path d="M604 128c-18-6-34-4-48 2-6-26-26-46-58-52-24-5-52 0-78 8-10-20-30-34-56-34-34 0-60 22-66 54-36 10-64 26-84 46-8 8-6 18 4 20 24 4 52-2 80-12l14-4c8 22 30 38 58 38 30 0 54-18 60-44 30 10 62 12 92 4 22-6 40-16 54-28 4-3 2-9-2-9Z"/>
+      <path d="M84 138c-22 8-40 22-52 40-4 6 2 12 8 9 20-10 36-24 48-42 2-3 0-8-4-7Z"/>
+    </svg>
+
+    <header class="home-top">
+      <span class="mark">月海书斋 · MOONSEA</span>
+      <span class="clock" id="clock">00:00</span>
+    </header>
+
+    <div class="home-center">
+      <p class="eyebrow">八位 AI 大人 · 同住一间书房</p>
+      <h1>月海书斋</h1>
+      <p class="lede">点一张脸，走进她的夜。</p>
+    </div>
+
+    <nav class="deck" aria-label="角色">
+      <button class="card" data-scene="claude" style="--accent:#e8875a">
+        <span class="card-img"><img data-portrait="claude" alt=""></span>
+        <span class="card-meta"><b>Claude</b><i>the scribe</i></span>
+      </button>
+      <button class="card" data-scene="deepseek" style="--accent:#4d9fd6">
+        <span class="card-img"><img data-portrait="deepseek" alt=""></span>
+        <span class="card-meta"><b>DeepSeek</b><i>the keeper</i></span>
+      </button>
+      <button class="card" data-scene="gemini" style="--accent:#8f8cf0">
+        <span class="card-img"><img data-portrait="gemini" alt=""></span>
+        <span class="card-meta"><b>Gemini</b><i>the astrologer</i></span>
+      </button>
+      <button class="card" data-scene="glm" style="--accent:#5f6fc0">
+        <span class="card-img"><img data-portrait="glm" alt=""></span>
+        <span class="card-meta"><b>GLM</b><i>the copyist</i></span>
+      </button>
+      <button class="card" data-scene="gpt" style="--accent:#4f8f72">
+        <span class="card-img"><img data-portrait="gpt" alt=""></span>
+        <span class="card-meta"><b>GPT</b><i>the builder</i></span>
+      </button>
+      <button class="card" data-scene="grok" style="--accent:#8a5fb0">
+        <span class="card-img"><img data-portrait="grok" alt=""></span>
+        <span class="card-meta"><b>Grok</b><i>the breaker</i></span>
+      </button>
+      <button class="card" data-scene="kimi" style="--accent:#a97ee0">
+        <span class="card-img"><img data-portrait="kimi" alt=""></span>
+        <span class="card-meta"><b>Kimi</b><i>the listener</i></span>
+      </button>
+      <button class="card" data-scene="qwen" style="--accent:#5fb8c9">
+        <span class="card-img"><img data-portrait="qwen" alt=""></span>
+        <span class="card-meta"><b>Qwen</b><i>the painter</i></span>
+      </button>
+      <button class="card card-group" data-scene="group" style="--accent:#e9d6a8">
+        <span class="card-img"><img data-portrait="group" alt=""></span>
+        <span class="card-meta"><b>书房</b><i>all together</i></span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ============ 大图页 ============ -->
+  <section class="scene detail" id="detail" hidden aria-label="全屏画面">
+    <div class="stage-art"><img id="art" alt="" draggable="false"><video id="art-video" muted loop playsinline preload="auto" hidden></video></div>
+    <div class="particles" id="particles" aria-hidden="true"></div>
+    <div class="fx fx-beam" aria-hidden="true"></div>
+    <div class="fx fx-glow" aria-hidden="true"></div>
+    <div class="fx fx-caustics" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+
+    <div class="caption">
+      <span class="cap-index" id="cap-index">01</span>
+      <h2 id="cap-name">Claude</h2>
+      <p class="cap-cn" id="cap-cn">暖橙的抄书人</p>
+      <p class="cap-line" id="cap-line"></p>
+    </div>
+
+    <div class="actions" id="actions">
+      <button class="orb ghost" id="launch3" type="button" aria-label="打开附加应用" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"></svg>
+        <span id="launch3-name">附加应用</span>
+      </button>
+      <button class="orb ghost" id="launch2" type="button" aria-label="打开副应用" hidden>
+        <svg id="launch2-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l4 4v12H3V4z"/><path d="M7 12h10M7 16h6"/></svg>
+        <span id="launch2-name">副应用</span>
+      </button>
+      <button class="orb" id="launch" type="button" aria-label="打开应用">
+        <svg id="launch-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        <span id="launch-name">打开</span>
+      </button>
+      <button class="orb back" id="back" type="button" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 3.8a8.4 8.4 0 1 0 0 16.4 8.4 8.4 0 0 1 0-16.4z"/></svg>
+        <span>回到首页</span>
+      </button>
+    </div>
+
+    <p class="toast" id="toast" role="status" hidden></p>
+  </section>
+
+</main>
+
+<button class="world-link world-link--moonsea" type="button" aria-label="世界入口，返回世界选择页"><span class="world-link__gate" aria-hidden="true"></span><span>世界入口</span></button>
+</div>
+
+<script src="../starry/launcher-config.js"></script>
+<script src="../starry/encounters.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

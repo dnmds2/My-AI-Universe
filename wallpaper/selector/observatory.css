@@ -1,0 +1,188 @@
+/* Keep the discs stationary. Only their atmosphere, ring lights and water move. */
+.stellar-haze, .moonglade, .ring-spark, .relay, .relay-lights, .city-scan, .flyby {
+  position: absolute;
+  pointer-events: none;
+}
+
+.stellar-haze {
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  mask-image: radial-gradient(ellipse 68% 36%, transparent 49%, #000 98%);
+}
+.stellar-haze::before {
+  content: "";
+  position: absolute;
+  inset: -17%;
+  background: url("nebula-and-ringed-planet.webp") left center / 205% auto;
+  opacity: .46;
+  transform: rotate(23deg);
+  animation: nebula-breath 31s ease-in-out infinite alternate;
+}
+@keyframes nebula-breath {
+  from { transform: translate3d(-4%,3%,0) rotate(20deg); }
+  to { transform: translate3d(6%,-4%,0) rotate(36deg); }
+}
+.ring-spark {
+  inset: 35% -15% 38%;
+  transform: rotate(var(--tilt));
+  z-index: 4;
+  opacity: 0;
+  transition: opacity .32s;
+}
+.ring-spark::after {
+  content: "";
+  position: absolute;
+  width: 2%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, white 5%, #efdafa 15%, #dac3ff88 34%, transparent 70%);
+  offset-path: ellipse(50% 50% at center);
+  offset-distance: 48%;
+  box-shadow: 0 0 .7vw #ceb0ff, .5vw 0 1vw #a182fd;
+}
+.portal:is(:hover,:focus-visible) .ring-spark { opacity: 1; }
+.portal:is(:hover,:focus-visible) .ring-spark::after { animation: arc-pass 1.8s cubic-bezier(.23,.54,.38,1) both; }
+@keyframes arc-pass {
+  0% { offset-distance: 48%; opacity: 0; }
+  14% { opacity: 1; }
+  78% { opacity: .95; }
+  100% { offset-distance: 1%; opacity: 0; }
+}
+
+/* The moon is painted at (74%,34%) within the moonsea cover. */
+.moonglade {
+  z-index: 2;
+  left: 74%;
+  top: 42.4%;
+  width: 23%;
+  height: 16%;
+  translate: -50% 0;
+}
+.moonglade::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, #ffd88766 0 1px, transparent 1px 5px);
+  mask-image: radial-gradient(ellipse 47% 95% at 50% 0%, #000, transparent 92%);
+  clip-path: polygon(31% 0, 63% 0, 73% 13%, 56% 22%, 79% 34%, 66% 39%, 100% 63%, 71% 75%, 91% 88%, 67% 95%, 30% 100%, 7% 76%, 39% 70%, 1% 53%, 38% 43%, 20% 36%, 30% 26%, 21% 18%, 39% 12%);
+  animation: reflection 4.8s ease-in-out infinite alternate;
+}
+@keyframes reflection {
+  from { transform: skewX(-6deg) scaleX(.86); opacity: .55; }
+  to { transform: skewX(4deg) scaleX(1.07); opacity: .93; }
+}
+.moonglade i {
+  position: absolute;
+  left: 50%;
+  top: 35%;
+  width: 120%;
+  height: 26%;
+  border: max(1px,.052vw) solid #f9d78a;
+  border-radius: 50%;
+  opacity: 0;
+  translate: -50% -50%;
+}
+.moonglade i:nth-child(2) { animation-delay: .43s !important; }
+.moonglade i:nth-child(3) { animation-delay: .85s !important; }
+.portal:is(:hover,:focus-visible) .moonglade i { animation: moonwake 2.35s ease-out both; }
+@keyframes moonwake {
+  0% { transform: scale(.18); opacity: 0; }
+  17% { opacity: .94; }
+  100% { transform: scale(1.34); opacity: 0; }
+}
+
+/* A small outlying station is discoverable without replacing the two main worlds. */
+.portal--cyber {
+  --portal-image: url("cyber-home-cover.webp");
+  --limb: #fff0db;
+  --lit: #ffd38c;
+  --dust: #d36479;
+  --deep: #191a38;
+  position: absolute;
+  top: 28%;
+  left: 86.5%;
+  transform: translate(-50%, -50%);
+  width: clamp(72px, min(9.5vw,15.2vh), 280px);
+  padding: 0;
+}
+.portal--cyber .portal__disc {
+  background: conic-gradient(from 17deg, #15293e, #ffe2b2 4%, #926075 15%, #21233b 40%, #6fd6e3 56%, #495c81 67%, #ffb781 85%, #15293e);
+}
+.portal--cyber .portal__surface { inset: 3%; background: #0a172d; }
+.portal--cyber .portal__art {
+  background: url("city-skyline.webp") 54% 40% / cover;
+}
+.portal--cyber .portal__art::before, .portal--cyber .portal__art::after { display: none; }
+.portal--cyber .portal__surface::after {
+  background: radial-gradient(circle at 35% 28%, transparent 32%, #08172c57 58%, #050d22dc 77%);
+  box-shadow: inset 2px 1px 4px #fff4cead, inset -4px -5px 14px #120b23;
+}
+.relay, .relay-lights { inset: -9%; border-radius: 50%; }
+.relay {
+  background: repeating-conic-gradient(from 6deg, #fedfa7 0 1deg, #231a31 1deg 2deg, #9a6172 2deg 3deg, transparent 3deg 8deg);
+  mask-image: radial-gradient(circle closest-side, #0000 88%, #000 89% 92%, transparent 93%);
+  animation: relay-rotation 95s linear infinite;
+}
+.relay-lights {
+  z-index: 4;
+  background: conic-gradient(from -34deg, #ffe8c2 0 22deg, transparent 22deg 26deg, #fed1a0 26deg 38deg, transparent 38deg 78deg, #8ce9ff 78deg 121deg, transparent 121deg 169deg, #ed9a8e 169deg 181deg, #ffdeac 181deg 198deg, transparent 198deg 245deg, #68adc9 245deg 294deg, transparent 294deg);
+  mask-image: radial-gradient(circle closest-side, transparent 95.5%, #000 96% 97.3%, transparent 98%);
+  animation: relay-rotation 67s linear reverse infinite;
+}
+@keyframes relay-rotation { to { transform: rotate(360deg); } }
+.city-scan {
+  inset: 25% 0;
+  background: linear-gradient(transparent, #7be8ff20 48%, #ffdebeaa 50%, transparent 51%);
+  opacity: 0;
+}
+.portal:is(:hover,:focus-visible) .city-scan { animation: city-sweep 1.25s ease-in-out; }
+@keyframes city-sweep {
+  0% { transform: translateY(-90%); opacity: 0; }
+  33%, 70% { opacity: .95; }
+  100% { transform: translateY(90%); opacity: 0; }
+}
+.portal--cyber .portal__label {
+  font: 600 clamp(14px,1.02vw,29px)/1.4 "Microsoft YaHei",sans-serif;
+  letter-spacing: .19em;
+  top: 114%;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity .24s, transform .24s;
+  text-shadow: 0 1px 5px #040816, 0 0 13px #070d1d;
+}
+.portal--cyber .portal:is(:hover,:focus-visible) .portal__label { opacity: 1; transform: translate(-50%, 0); }
+.portal--cyber .portal::before { opacity: .46; }
+.portal--cyber .portal:is(:hover,:focus-visible)::before { opacity: .82; }
+
+/* A distant escort crosses behind both rings; a nearer one grazes the lit rim. */
+.escort--lower { top: 49vh; animation-delay: -23s; opacity: .54; }
+.flyby {
+  z-index: 4;
+  width: clamp(52px, 6.5vw, 180px);
+  top: 69vh;
+  left: 0;
+  opacity: .86;
+  animation: near-pass 57s linear -12s infinite;
+}
+@keyframes near-pass {
+  from { transform: translate3d(106vw,-4vh,0) rotate(-4deg); }
+  72%,to { transform: translate3d(-15vw,11vh,0) rotate(-4deg); }
+}
+.hub-scene[inert] *, .hub-scene[inert] *::before, .hub-scene[inert] *::after,
+html[data-suspended] .hub-scene *, html[data-suspended] .hub-scene *::before, html[data-suspended] .hub-scene *::after {
+  animation-play-state: paused !important;
+}
+@media (orientation:portrait) {
+  .portals { flex-direction: column; padding-top: 14vh; gap: 3.8vh; }
+  .portal-shell:not(.portal--cyber) { width: min(52vw, 29vh); padding-bottom: 4vh; }
+  .portal--cyber { top: 50%; left: 86%; width: 15vw; }
+  .portal--cyber .portal__label { font-size: 2.6vw; }
+  .top { top: 5vh; }
+  .top-sub { font-size: clamp(9px, 2.45vw, 17px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .flyby, .ring-spark, .city-scan, .moonglade i { display: none; }
+  .relay, .relay-lights, .stellar-haze::before, .moonglade::before { animation: none; }
+}

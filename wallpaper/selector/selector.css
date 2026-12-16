@@ -1,0 +1,616 @@
+:root {
+  --ink: #edf1ff;
+  --ease: cubic-bezier(.22, .75, .24, 1);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  position: relative;
+  overflow: hidden;
+  background: #060915;
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  user-select: none;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-field,
+.sea-field,
+.orbital-grid,
+.stars,
+.meteors {
+  position: absolute;
+  inset: 0;
+}
+
+.sky-field {
+  background:
+    linear-gradient(90deg, #04081986, transparent 13%),
+    radial-gradient(49% 37% at 50% 9%, #040819a3, transparent 83%),
+    #080e24 url("nebula-and-ringed-planet.webp") center / cover no-repeat;
+}
+
+.sea-field {
+  background:
+    radial-gradient(44% 68% at 50% 57%, #222b4f44, transparent 79%),
+    linear-gradient(0deg, #070b1899, transparent 23%);
+}
+
+.orbital-grid {
+  inset: 14vh -8vw -23vh;
+  background: repeating-radial-gradient(ellipse at 51% 43%, transparent 0 7.3%, #a8c9fd27 7.4% 7.48%, transparent 7.57% 11.2%);
+  mask-image: radial-gradient(ellipse at 51% 46%, transparent 25%, #000 51%, transparent 76%);
+  transform: rotate(-12deg);
+  opacity: .29;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #e5eeff;
+  box-shadow: 0 0 7px #b0cdff9e;
+  animation: twinkle var(--dur, 6s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes twinkle {
+  from { opacity: .19; transform: scale(.8); }
+  to { opacity: .83; transform: scale(1.12); }
+}
+
+.star-flare {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  translate: -50% -50%;
+  opacity: .5;
+  filter: drop-shadow(0 0 5px currentColor);
+  animation: star-flare var(--dur) ease-in-out var(--delay) infinite;
+}
+
+.star-flare::before,
+.star-flare::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.star-flare::before {
+  background: radial-gradient(circle, #f7fbff 0 12%, currentColor 15%, transparent 65%);
+}
+
+.star-flare::after {
+  background: currentColor;
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+}
+
+@keyframes star-flare {
+  0%, 100% { opacity: .28; transform: scale(.66); }
+  31%, 71% { opacity: .46; transform: scale(.84); }
+  49% { opacity: .98; transform: scale(1.16); }
+}
+
+.escort {
+  --entry-x: 104vw;
+  --exit-x: min(-195px, -14vw);
+  --entry-y: -2vh;
+  --exit-y: 3vh;
+  --bank: -6deg;
+  --facing: 1;
+  position: absolute;
+  left: 0;
+  width: clamp(82px, 10vw, 190px);
+  height: auto;
+  opacity: .75;
+  filter: drop-shadow(0 0 8px #796ed16b);
+}
+
+.escort--upper {
+  top: 20vh;
+  animation: escort-cruise 44s linear -8.8s infinite;
+}
+
+.escort--lower {
+  --entry-x: min(-160px, -13vw);
+  --exit-x: 106vw;
+  --entry-y: 4vh;
+  --exit-y: -2vh;
+  --facing: -1;
+  top: 83vh;
+  width: clamp(58px, 7.5vw, 142px);
+  opacity: .61;
+  animation: escort-cruise 54s linear -15.4s infinite;
+}
+
+@keyframes escort-cruise {
+  from { transform: translate3d(var(--entry-x), var(--entry-y), 0) rotate(var(--bank)) scaleX(var(--facing)); }
+  to { transform: translate3d(var(--exit-x), var(--exit-y), 0) rotate(var(--bank)) scaleX(var(--facing)); }
+}
+
+.starship {
+  position: absolute;
+  top: 21vh;
+  left: 0;
+  width: clamp(190px, 23vw, 540px);
+  height: auto;
+  opacity: .73;
+  filter: drop-shadow(0 0 12px #4daaff6b);
+  animation: starship-cruise 48s linear -14s infinite;
+}
+
+@keyframes starship-cruise {
+  from { transform: translate3d(min(-210px, -32vw), 4vh, 0) rotate(-3deg); }
+  to { transform: translate3d(104vw, -3vh, 0) rotate(-3deg); }
+}
+
+.meteor {
+  --angle: 27deg;
+  --distance-x: 31vw;
+  --distance-y: 15.8vw;
+  position: absolute;
+  top: 8%;
+  left: 4%;
+  width: clamp(100px, 12vw, 255px);
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent 5%, #8295f74d 58%, #afd1ffb8 91%, #ecfaff);
+  box-shadow: 0 0 10px #8bc1ff2d;
+  opacity: 0;
+  animation: meteor-flight 12s linear -1s infinite;
+}
+
+.meteor::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #f4fcff;
+  box-shadow: 0 0 9px 2px #95d6ffb5;
+}
+
+.meteor:nth-child(2) {
+  --angle: 34deg;
+  --distance-x: 24vw;
+  --distance-y: 16.2vw;
+  top: 11%;
+  left: 65%;
+  width: clamp(85px, 9vw, 195px);
+  animation-duration: 17s;
+  animation-delay: -6s;
+}
+
+.meteor:nth-child(3) {
+  --angle: 22deg;
+  --distance-x: 29vw;
+  --distance-y: 11.7vw;
+  top: 74%;
+  left: 13%;
+  animation-duration: 21s;
+  animation-delay: -12s;
+}
+
+@keyframes meteor-flight {
+  from { opacity: 0; transform: translate(0, 0) rotate(var(--angle)); }
+  2% { opacity: .88; }
+  11% { opacity: .72; }
+  16%, to {
+    opacity: 0;
+    transform: translate(var(--distance-x), var(--distance-y)) rotate(var(--angle));
+  }
+}
+
+
+.top {
+  position: absolute;
+  inset: 8.2vh 0 auto;
+  z-index: 3;
+  padding: 0 4vw;
+  text-align: center;
+  pointer-events: none;
+}
+
+.top h1 {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .21em;
+  margin: 0;
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: clamp(27px, min(5.45vw, 8.75vh), 142px);
+  font-weight: 780;
+  line-height: 1.2;
+  letter-spacing: .085em;
+  filter: drop-shadow(0 1px 0 #5f6c97) drop-shadow(0 0 .85vw #7c9bd58c);
+  white-space: nowrap;
+}
+
+.top h1 > span {
+  color: #eef2ff;
+  background: linear-gradient(180deg, #fffbff 14%, #f5efff 47%, #bcbfff 66%, #a7bded 94%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.top h1 > span:last-child {
+  background-image: linear-gradient(180deg, #f8ffff 14%, #e6f9ff 47%, #b0defb 66%, #8cbbdd 94%);
+}
+
+.top h1 .title-ai {
+  padding-inline: .045em;
+  font-family: Bahnschrift, Geist, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.14em;
+  line-height: 1;
+  letter-spacing: .07em;
+  background-image: linear-gradient(180deg, #fff 16%, #d7faff 49%, #95e8ff 53%, #89adf8 100%);
+}
+
+.top-sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 1.4vw, 38px);
+  margin: clamp(6px, 1.04vw, 29px) 0 0;
+  color: #c1d5ee;
+  font-family: Bahnschrift, Geist, system-ui, sans-serif;
+  font-size: clamp(12px, 1.16vw, 29px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .2em;
+}
+
+.top-sub::before,
+.top-sub::after {
+  content: "";
+  flex: 0 0 6vw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #9eb0f8ad);
+}
+
+.top-sub::after {
+  transform: scaleX(-1);
+  background: linear-gradient(90deg, transparent, #a2e9ebb2);
+}
+
+.portals {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8.2vw;
+  padding-top: 17vh;
+}
+
+.portal-shell {
+  --limb: #eee2ff;
+  --lit: #b69fff;
+  --dust: #7564d2;
+  --deep: #171437;
+  --tilt: -24deg;
+  --moon-period: 22s;
+  --moon-delay: -9.65s;
+  --moon-rest-x: -60.27%;
+  --moon-rest-y: 5.06%;
+  position: relative;
+  width: min(27.65vw, 44.25vh, 710px);
+  padding-bottom: clamp(36px, 5.15vw, 132px);
+}
+
+.portal--star { --portal-image: url("starry-home-cover.webp"); }
+
+.portal--sea {
+  --portal-image: url("moonsea-home-cover.webp");
+  --limb: #e0fffa;
+  --lit: #89e5eb;
+  --dust: #3493b4;
+  --deep: #082b3d;
+  --tilt: 19deg;
+  --moon-period: 27s;
+  --moon-delay: -.78s;
+  --moon-rest-x: 63.93%;
+  --moon-rest-y: 2.44%;
+}
+
+.portal {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.portal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 2.4vw color-mix(in srgb, var(--dust) 82%, transparent),
+    0 1.4vw 2.8vw #030716a1;
+  pointer-events: none;
+  opacity: .81;
+  transition: opacity .25s var(--ease);
+}
+
+.portal:is(:hover, :focus-visible)::before { opacity: 1; }
+
+.portal:focus-visible {
+  outline: 2px solid var(--limb);
+  outline-offset: .42vw;
+}
+
+.portal__disc {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: conic-gradient(from -67deg, var(--limb), var(--lit) 18%,
+    #252c4c 37%, var(--deep) 52%, #121935 64%, var(--dust) 86%, var(--limb));
+}
+
+.portal__surface {
+  position: absolute;
+  inset: 1%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 50%;
+  background: var(--deep);
+  box-shadow: inset 0 0 1.2vw #030a24;
+}
+
+.portal__surface::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 31% 7%, color-mix(in srgb, var(--lit) 45%, transparent), transparent 53%),
+    radial-gradient(ellipse at 52% 42%, transparent 53%, #04091bae 89%, #030715 100%);
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--limb) 62%, transparent),
+    inset -1vw -1.3vw 2.2vw #040717b9;
+}
+
+.portal__art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.portal__art::before,
+.portal__art::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.portal__art::before {
+  inset: -11%;
+  background: var(--portal-image) center / cover no-repeat;
+  filter: blur(clamp(14px, 2.15vw, 52px)) saturate(1.33) brightness(.51);
+}
+
+.portal__art::after {
+  inset: 17% 4%;
+  background: var(--portal-image) center / contain no-repeat;
+  mask-image: radial-gradient(ellipse at center, #000 43%, #000e 63%, transparent 78%);
+}
+
+.portal__orbit {
+  position: absolute;
+  inset: 35% -15% 38%;
+  border: 1px solid color-mix(in srgb, var(--lit) 78%, transparent);
+  border-radius: 50%;
+  transform: rotate(var(--tilt));
+  background: radial-gradient(ellipse closest-side, transparent 71%,
+    color-mix(in srgb, var(--dust) 31%, transparent) 83%, transparent 89%,
+    color-mix(in srgb, var(--lit) 29%, transparent) 95%, transparent 100%);
+  pointer-events: none;
+}
+
+.portal__orbit::after {
+  content: "";
+  position: absolute;
+  inset: 13% 3%;
+  border: 1px solid color-mix(in srgb, var(--limb) 30%, transparent);
+  border-radius: 50%;
+}
+
+.portal__orbit--back {
+  clip-path: inset(-2px -2px 47% -2px);
+  opacity: .58;
+}
+
+.portal__orbit--front {
+  z-index: 3;
+  clip-path: inset(48% -2px -3px -2px);
+  box-shadow: 0 0 .65vw color-mix(in srgb, var(--dust) 60%, transparent);
+}
+
+.portal__moon-plane {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--tilt));
+  transform-origin: 50% 48.5%;
+  pointer-events: none;
+}
+
+.portal__moon-plane--far { z-index: 1; }
+.portal__moon-plane--near { z-index: 4; }
+
+.portal__moon-track {
+  position: absolute;
+  inset: 0;
+  animation: portal-satellite var(--moon-period) linear var(--moon-delay) infinite,
+    satellite-front var(--moon-period) steps(1, end) var(--moon-delay) infinite;
+}
+
+.portal__moon-plane--far .portal__moon-track {
+  opacity: 0;
+  animation-name: portal-satellite, satellite-back;
+}
+
+.portal__moon-track::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 48.5%;
+  translate: -50% -50%;
+  width: clamp(6px, .94vw, 24px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 29% 25%, var(--limb), var(--lit) 43%, var(--deep) 79%);
+  box-shadow: 0 0 .8vw var(--dust);
+  pointer-events: none;
+}
+
+/* Sample the ring ellipse; only transform and opacity change during orbit. */
+@keyframes portal-satellite {
+  0% { transform: translate3d(65%, 0%, 0); }
+  6.25% { transform: translate3d(60.05%, 5.17%, 0); }
+  12.5% { transform: translate3d(45.96%, 9.55%, 0); }
+  18.75% { transform: translate3d(24.87%, 12.47%, 0); }
+  25% { transform: translate3d(0%, 13.5%, 0); }
+  31.25% { transform: translate3d(-24.87%, 12.47%, 0); }
+  37.5% { transform: translate3d(-45.96%, 9.55%, 0); }
+  43.75% { transform: translate3d(-60.05%, 5.17%, 0); }
+  50% { transform: translate3d(-65%, 0%, 0); }
+  56.25% { transform: translate3d(-60.05%, -5.17%, 0); }
+  62.5% { transform: translate3d(-45.96%, -9.55%, 0); }
+  68.75% { transform: translate3d(-24.87%, -12.47%, 0); }
+  75% { transform: translate3d(0%, -13.5%, 0); }
+  81.25% { transform: translate3d(24.87%, -12.47%, 0); }
+  87.5% { transform: translate3d(45.96%, -9.55%, 0); }
+  93.75% { transform: translate3d(60.05%, -5.17%, 0); }
+  100% { transform: translate3d(65%, 0%, 0); }
+}
+
+@keyframes satellite-front {
+  0% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes satellite-back {
+  0% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+
+.portal__label {
+  position: absolute;
+  top: calc(100% + clamp(11px, 2.15vw, 55px));
+  left: 50%;
+  transform: translateX(-50%);
+  color: color-mix(in srgb, var(--limb) 66%, #fff);
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: clamp(15px, 2.72vw, 70px);
+  font-weight: 710;
+  line-height: 1.3;
+  letter-spacing: .19em;
+  text-indent: .19em;
+  text-align: center;
+  text-shadow: 0 1px 4px #070a1d, 0 0 1.2vw var(--dust);
+  white-space: nowrap;
+}
+
+
+.portal-flight {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: var(--flight-diameter);
+  height: var(--flight-diameter);
+  translate: -50% -50%;
+  z-index: 20;
+  overflow: hidden;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.portal-flight.is-settled {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.portal-flight.is-warming { opacity: 0; }
+.portal-flight[data-world="star"] { --flight-cover-size: 100% 100%; }
+
+.portal-flight__view {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  translate: -50% -50%;
+  background: #050917 var(--portal-image) center / var(--flight-cover-size, cover) no-repeat;
+}
+
+.portal-flight iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+}
+
+.portal-flight__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #050917 var(--portal-image) center / var(--flight-cover-size, cover) no-repeat;
+}
+
+.portal-flight.is-using-still iframe { visibility: hidden; }
+.portal-flight.is-revealed iframe { opacity: 1; }
+.portal-flight:not([inert]) { pointer-events: auto; }
+.hub-scene[inert] :is(.star, .star-flare, .meteor, .starship, .escort, .portal__moon-track) {
+  animation-play-state: paused;
+}
+
+@media (max-width: 680px) and (orientation: portrait) {
+  .portals { flex-direction: column; gap: 2vh; padding-top: 17vh; }
+  .portal-shell { width: min(55vw, 27vh); }
+  .top { top: 4vh; }
+  .top-sub { letter-spacing: .12em; }
+  .top-sub::before, .top-sub::after { flex-basis: 4vw; }
+  .starship { top: 15vh; }
+  .escort--upper { top: 12vh; }
+  .escort--lower { top: 91vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starship, .escort, .meteor, .star, .star-flare, .portal__moon-track { animation: none; }
+  .portal__moon-track { transform: translate3d(var(--moon-rest-x), var(--moon-rest-y), 0); }
+  .starship { transform: translate3d(10vw, 1vh, 0) rotate(-3deg); }
+  .escort--upper { transform: translateX(79vw) rotate(-6deg); }
+  .escort--lower { transform: translateX(22vw) rotate(-6deg) scaleX(-1); }
+  .portal-shell, .portal::before { transition-duration: .01ms; }
+}

@@ -1,0 +1,7 @@
+html, body {
+  cursor: url("silver-arrow.png") 3 2, auto;
+}
+
+:is(button, a[href]):not(:disabled) {
+  cursor: url("silver-hand.png") 10 2, pointer;
+}

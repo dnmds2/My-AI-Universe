@@ -1,0 +1,52 @@
+/* Soft horizon light at the periphery keeps faces and text true to the underlying art. */
+.circadian-light {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 67% 71% at 2% 53%, rgb(255 191 117 / calc(.32 * var(--light-dawn))), transparent 74%),
+    radial-gradient(ellipse 75% 75% at 91% 1%, rgb(131 198 255 / calc(.26 * var(--light-dawn))), transparent 74%),
+    linear-gradient(154deg, rgb(64 158 247 / calc(.20 * var(--light-day))), transparent 49%, rgb(98 147 250 / calc(.14 * var(--light-day)))),
+    radial-gradient(ellipse 68% 65% at 92% 60%, rgb(255 131 78 / calc(.32 * var(--light-sunset))), transparent 80%),
+    radial-gradient(ellipse 77% 70% at 9% 10%, rgb(184 80 222 / calc(.25 * var(--light-sunset))), transparent 83%),
+    radial-gradient(ellipse 80% 75% at 50% 45%, transparent 50%, rgb(4 13 65 / calc(.22 * var(--light-night))));
+}
+.sky-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 48% 62% at 7% 54%, rgb(255 203 150 / calc(.4 * var(--light-dawn))), transparent 77%),
+    linear-gradient(178deg, rgb(110 176 255 / calc(.14 * var(--light-dawn))), transparent 60%),
+    radial-gradient(ellipse 105% 68% at 52% 94%, rgb(57 150 244 / calc(.34 * var(--light-day))), transparent 82%),
+    radial-gradient(ellipse 75% 80% at 84% 51%, rgb(252 112 69 / calc(.4 * var(--light-sunset))), transparent 78%),
+    linear-gradient(158deg, rgb(147 46 167 / calc(.2 * var(--light-sunset))), transparent 70%);
+}
+.night-streak {
+  position: absolute;
+  width: clamp(60px, 9vw, 185px);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #8da3ff88 72%, white);
+  box-shadow: 0 0 9px #89afff60;
+  opacity: 0;
+  animation: night-flight linear infinite;
+}
+.night-streak::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -1px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 5px 2px #b4dfff;
+}
+@keyframes night-flight {
+  0% { opacity: 0; transform: translateX(0); }
+  1.2% { opacity: calc(var(--light-night) * .92); }
+  7%,100% { opacity: 0; transform: translateX(29vw); }
+}
+html:not([data-daylight="night"]) .night-streak { display: none; }
+@media (prefers-reduced-motion:reduce) { .night-streak { display:none; } }

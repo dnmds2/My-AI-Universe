@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="../edition.js"></script>
+  <script src="../constellations.js"></script>
+  <script src="../universe.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>赛博未来城 · Cyber Nexus</title>
+  <link rel="stylesheet" href="../selector/world-return.css">
+  <link rel="stylesheet" href="city.css">
+  <link rel="stylesheet" href="../selector/theme-cursor.css">
+  <script src="../selector/world-return.js" defer></script>
+  <script src="../starry/launcher-config.js" defer></script>
+  <script src="city.js" defer></script>
+  <link rel="stylesheet" href="../selector/daylight.css">
+  <script src="../selector/daylight.js" defer></script>
+</head>
+<body data-world="cyber">
+  <main class="world-view">
+    <section class="home" aria-label="赛博未来城">
+      <img class="skyline" alt="" fetchpriority="high" draggable="false">
+      <div class="lighting" aria-hidden="true"></div>
+      <div class="airspace" aria-hidden="true">
+        <i class="shuttle"></i><i class="shuttle"></i><i class="shuttle"></i>
+      </div>
+      <header class="masthead">
+        <div class="wordmark" lang="en">
+          <svg viewBox="0 0 92 44" aria-hidden="true" fill="currentColor">
+            <path d="M19 2h30l-7 9H23L13 25l6 8h11l-7 9H14L1 25z"/>
+            <path d="m27 42 28-40h9l1 23L81 2h11L64 42h-9l-1-23-16 23z"/>
+          </svg>
+          Cyber Nexus
+        </div>
+        <h1>赛博未来城</h1>
+        <span class="rail" aria-hidden="true"></span>
+      </header>
+      <nav class="crew" aria-label="选择角色"></nav>
+      <div class="tools" role="group" aria-label="开发工具"></div>
+    </section>
+    <section class="detail" hidden aria-label="角色全屏壁纸">
+      <div class="stage">
+        <img class="artwork-frame" alt="" draggable="false">
+        <div class="lighting" aria-hidden="true"></div>
+        <button class="object" type="button"><span class="spark" aria-hidden="true"></span></button>
+      </div>
+      <div class="identity">
+        <div class="district"><i aria-hidden="true"></i><span></span></div>
+        <h2></h2>
+      </div>
+      <div class="actions" role="group" aria-label="软件启动与返回">
+        <button class="picture-toggle" type="button" aria-label="切换画面" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7H2v14h16v-2"/>
+            <rect x="6" y="3" width="16" height="13" rx="1.5"/>
+            <circle cx="11" cy="7.5" r="1.2"/>
+            <path d="m7 14 4-3 2.5 1.5L18 8l4 4"/>
+          </svg>
+          <span>切换画面</span><span class="picture-index" aria-live="polite"></span>
+        </button>
+        <div class="launchers"></div>
+        <button class="back" type="button" aria-label="返回赛博未来城">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 20V9l5 1v10m0-4V5l7-2v17m0-12h5v12M1 20h22M11 8v1m0 3v1m0 3v1"/>
+          </svg>
+          <span>未来城</span>
+        </button>
+      </div>
+    </section>
+    <div class="embers" aria-hidden="true"></div>
+    <button class="world-link" type="button" aria-label="世界入口，返回世界选择页">
+      <span class="world-link__gate" aria-hidden="true"></span><span>世界入口</span>
+    </button>
+    <p class="toast" role="status" hidden></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,133 @@
+body[data-suspended] *, body[data-suspended] *::before, body[data-suspended] *::after {
+  animation-play-state: paused !important;
+}
+/* The video is 2560×1600. Use the same centered cover rectangle for the interactive objects. */
+.wonder-field {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: max(100vw, 160vh);
+  height: max(100vh, 62.5vw);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+[data-world="sea"] .wonder-field { z-index: 2; }
+.wonder-spot, .wonder-sparks {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.wonder-spot {
+  border-radius: 50%;
+  pointer-events: auto;
+  appearance: none;
+}
+.wonder-spot:focus-visible { outline: 1px solid #fff5d4ad; outline-offset: 4px; }
+.wonder-sparks {
+  width: calc(180 / 560 * 100%);
+  height: calc(180 / 350 * 100%);
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+.wonder-sparks g { transform-origin: 0 0; }
+
+.launch { margin-right: 10px; }
+.launch .return-icon { width: 80%; height: 80%; }
+.launch::after {
+  top: calc(100% + 12px);
+  padding: 6px 11px;
+  color: color-mix(in srgb, var(--accent) 45%, white);
+  background: linear-gradient(118deg, color-mix(in srgb, var(--accent) 14%, #101327), #0d1127f5);
+  box-shadow: 0 3px 12px #03081b70;
+  font-size: clamp(12px, .94vh, 15px);
+  letter-spacing: .04em;
+  transform: translate(-50%, -4px) scale(.92);
+  transform-origin: 50% 0;
+  transition: opacity .16s, transform .23s cubic-bezier(.2,.8,.2,1);
+}
+.launch:disabled::after { transform: translate(-50%, 0); opacity: 1; }
+.return::before {
+  content: "";
+  position: absolute;
+  inset: 29% -13%;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--accent) 86%, transparent);
+  border-top-color: transparent;
+  border-radius: 50%;
+  transform: rotate(-31deg);
+  mask-image: linear-gradient(transparent 15%, black 53%);
+}
+.return::after {
+  content: "";
+  position: absolute;
+  right: -3%; top: 23%;
+  width: 9%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff9f0;
+  box-shadow: 0 0 6px 1px var(--accent);
+  pointer-events: none;
+}
+.orb[data-app] { position: relative; --accent: #f4d6a5; }
+#launch2[data-app] { --accent: #bacff1; }
+#launch3[data-app], #launch2[data-app="antigravity"] { --accent: #aadae1; }
+#launch[data-app="zcode"] { background: radial-gradient(circle at 30% 18%, #302531, #0f0e18 72%); }
+.orb[data-app] > span[id] {
+  font-size: clamp(11px, .83vw, 14px);
+  opacity: .88;
+  transition: opacity .22s, transform .28s var(--ease), color .22s;
+}
+.orb[data-app]:is(:hover, :focus-visible, :disabled) > span[id] {
+  opacity: 1;
+  color: var(--accent);
+  transform: scale(1.08);
+}
+.orb[data-app]:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+
+.app-badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 35%;
+  aspect-ratio: 1;
+  bottom: -3%; right: -3%;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--accent) 78%, transparent);
+  color: var(--accent);
+  background: radial-gradient(circle at 25% 15%, color-mix(in srgb, var(--accent) 20%, #101225), #0c1020 78%);
+  box-shadow: 0 1px 5px #03081ba8;
+}
+.orb .app-badge {
+  bottom: auto; top: 2%; right: 1%;
+  width: 23%;
+  background: radial-gradient(circle at 25% 15%, #1e3347, #0a1220);
+}
+.detail .app-badge > svg {
+  width: 76%;
+  height: 76%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: none;
+}
+.launch-sweep {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(transparent 44%, var(--accent) 89%, white 97%, transparent 100%);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 3px), black calc(100% - 2px), black calc(100% - 1px), transparent);
+}
+@media (max-width: 560px) {
+  .actions:has(#launch3:not([hidden])) .orb[data-app] > span[id] { font-size: 9.5px; }
+  .launch-tertiary::after { left: 0; transform: translateY(-4px); }
+  .launch-tertiary:is(:hover, :focus-visible, :disabled)::after { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wonder-field { display: none; }
+  .orb[data-app] > span[id] { transform: none !important; }
+}

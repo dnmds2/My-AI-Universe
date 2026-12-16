@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="edition.js"></script>
+  <script src="constellations.js"></script>
+  <script src="universe.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的 AI 大人们 · My AI Universe</title>
+  <link rel="stylesheet" href="selector/selector.css">
+  <link rel="stylesheet" href="selector/observatory.css">
+  <link rel="stylesheet" href="selector/daylight.css">
+  <script src="selector/daylight.js" defer></script>
+  <link rel="stylesheet" href="selector/theme-cursor.css">
+</head>
+<body>
+  <div class="hub-scene">
+    <div class="backdrop" aria-hidden="true">
+      <div class="sky-field"></div>
+      <div class="sea-field"></div>
+      <div class="orbital-grid"></div>
+      <div class="stars" id="stars"></div>
+      <img class="escort escort--upper" src="selector/courier-shuttle.webp" alt="" draggable="false">
+      <img class="escort escort--lower" src="selector/courier-shuttle.webp" alt="" draggable="false">
+      <img class="starship" src="selector/patrol-starship.png" alt="" draggable="false">
+      <div class="meteors">
+        <span class="meteor"></span>
+        <span class="meteor"></span>
+        <span class="meteor"></span>
+      </div>
+    </div>
+
+    <header class="top">
+      <h1 aria-label="我的 AI 大人们"><span>我的</span><span class="title-ai">AI</span><span>大人们</span></h1>
+      <p class="top-sub" lang="en">Choose Your Artificial World</p>
+    </header>
+
+    <main class="portals">
+      <div class="portal-shell portal--star">
+        <button class="portal" type="button" data-destination="starry/index.html" data-world="star" aria-label="进入星空世界">
+          <span class="portal__orbit portal__orbit--back" aria-hidden="true"></span>
+          <span class="portal__disc">
+            <span class="portal__surface">
+              <span class="portal__art" aria-hidden="true"></span>
+              <span class="stellar-haze" aria-hidden="true"></span>
+            </span>
+          </span>
+          <span class="portal__orbit portal__orbit--front" aria-hidden="true"></span>
+          <span class="portal__moon-plane portal__moon-plane--far" aria-hidden="true"><span class="portal__moon-track"></span></span>
+          <span class="portal__moon-plane portal__moon-plane--near" aria-hidden="true"><span class="portal__moon-track"></span></span>
+          <span class="ring-spark" aria-hidden="true"></span>
+          <span class="portal__label" aria-hidden="true">星空世界</span>
+        </button>
+      </div>
+
+      <div class="portal-shell portal--sea">
+        <button class="portal" type="button" data-destination="moonsea/index.html" data-world="sea" aria-label="进入月海书斋">
+          <span class="portal__orbit portal__orbit--back" aria-hidden="true"></span>
+          <span class="portal__disc">
+            <span class="portal__surface">
+              <span class="portal__art" aria-hidden="true"></span>
+              <span class="moonglade" aria-hidden="true"><i></i><i></i><i></i></span>
+            </span>
+          </span>
+          <span class="portal__orbit portal__orbit--front" aria-hidden="true"></span>
+          <span class="portal__moon-plane portal__moon-plane--far" aria-hidden="true"><span class="portal__moon-track"></span></span>
+          <span class="portal__moon-plane portal__moon-plane--near" aria-hidden="true"><span class="portal__moon-track"></span></span>
+          <span class="portal__label" aria-hidden="true">月海书斋</span>
+        </button>
+      </div>
+      <div class="portal-shell portal--cyber">
+        <button class="portal" type="button" data-world="cyber" data-destination="cyber/index.html" aria-label="进入赛博未来城">
+          <span class="relay" aria-hidden="true"></span>
+          <span class="portal__disc">
+            <span class="portal__surface">
+              <span class="portal__art" aria-hidden="true"></span>
+              <span class="city-scan" aria-hidden="true"></span>
+            </span>
+          </span>
+          <span class="relay-lights" aria-hidden="true"></span>
+          <span class="portal__label" aria-hidden="true">赛博未来城</span>
+        </button>
+      </div>
+    </main>
+    <img class="flyby" src="selector/courier-shuttle.webp" alt="" aria-hidden="true" draggable="false">
+  </div>
+
+  <script src="selector/selector.js"></script>
+</body>
+</html>

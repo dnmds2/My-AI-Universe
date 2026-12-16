@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="../edition.js"></script>
+  <script src="../constellations.js"></script>
+  <script src="../universe.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的AI大人们 · 全屏星空</title>
+  <link rel="stylesheet" href="wallpaper.css">
+  <link rel="stylesheet" href="encounters.css">
+  <link rel="stylesheet" href="../selector/world-return.css">
+  <link rel="stylesheet" href="../selector/theme-cursor.css">
+  <script src="../selector/world-return.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="launcher-config.js" defer></script>
+  <script src="encounters.js" defer></script>
+  <script src="wallpaper.js" defer></script>
+  <link rel="stylesheet" href="../selector/daylight.css">
+  <script src="../selector/daylight.js" defer></script>
+</head>
+<body data-world="star">
+  <main class="wallpaper world-view">
+    <section class="home" aria-label="星空首页">
+      <span class="sky-meteor" aria-hidden="true" hidden></span>
+      <button class="portrait claude" type="button" data-scene="claude" data-name="Claude" aria-label="查看 Claude 的全屏壁纸"></button>
+      <button class="portrait grok" type="button" data-scene="grok" data-name="Grok" aria-label="查看 Grok 的全屏壁纸"></button>
+      <button class="portrait glm" type="button" data-scene="glm" data-name="GLM" aria-label="查看 GLM 的全屏壁纸"></button>
+      <button class="portrait deepseek" type="button" data-scene="deepseek" data-name="DeepSeek" aria-label="查看 DeepSeek 的全屏壁纸"></button>
+      <button class="portrait gpt" type="button" data-scene="gpt" data-name="GPT" aria-label="查看 GPT 的全屏壁纸"></button>
+      <button class="portrait kimi" type="button" data-scene="kimi" data-name="Kimi" aria-label="查看 Kimi 的全屏壁纸"></button>
+      <button class="portrait qwen" type="button" data-scene="qwen" data-name="Qwen" aria-label="查看 Qwen 的全屏壁纸"></button>
+      <button class="portrait gemini" type="button" data-scene="gemini" data-name="Gemini" aria-label="查看 Gemini 的全屏壁纸"></button>
+      <button class="study-sky" type="button" aria-label="进入月夜书房">
+        <span class="star-caption" aria-hidden="true">进入月夜书房</span>
+      </button>
+    </section>
+    <section class="detail" aria-label="全屏壁纸" hidden>
+      <div class="artwork" role="img">
+        <img class="artwork-frame" alt="" draggable="false">
+        <video class="artwork-loop" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
+      </div>
+      <button class="return" type="button" aria-label="返回星空" title="返回星空">
+        <img class="return-icon" alt="" draggable="false">
+      </button>
+      <button class="launch" type="button">
+        <img class="return-icon" alt="" draggable="false">
+        <span class="launch-letter" aria-hidden="true" hidden>Z</span>
+      </button>
+      <button class="launch launch-secondary" type="button" hidden>
+        <img class="return-icon" alt="" draggable="false">
+      </button>
+      <button class="launch launch-tertiary" type="button" hidden>
+        <img class="return-icon" alt="" draggable="false">
+      </button>
+      <p class="launch-status" role="status" hidden></p>
+    </section>
+    <button class="world-link" type="button" aria-label="世界入口，返回世界选择页"><span class="world-link__gate" aria-hidden="true"></span><span>世界入口</span></button>
+  </main>
+</body>
+</html>
